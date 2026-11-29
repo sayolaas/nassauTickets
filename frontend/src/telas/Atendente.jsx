@@ -46,11 +46,27 @@ const BOTOES = [
   ['finalizar', 'Finalizar atendimento', ['EM_ATENDIMENTO']],
 ];
 
+// Ordem e nomes exibidos no resumo da fila
+const FILAS = [['SP', 'Prioritária'], ['SE', 'Exames'], ['SG', 'Geral']];
+
 export default function Atendente() {
   const [sessao, setSessao] = useState(null);
   const [senha, setSenha] = useState(null);
   const [aviso, setAviso] = useState('');
   const [ocupado, setOcupado] = useState(false);
+  const [fila, setFila] = useState(null);
+
+  // Resumo da fila: busca ao entrar, depois de cada ação (senha muda) e a cada 3s
+  useEffect(() => {
+    if (!sessao) return undefined;
+    let ativo = true;
+    const buscar = () => api('/fila', { token: sessao.token })
+      .then((dados) => { if (ativo) setFila(dados); })
+      .catch(() => {}); // é só informativo; erros de sessão aparecem nas ações
+    buscar();
+    const timer = setInterval(buscar, 3000);
+    return () => { ativo = false; clearInterval(timer); };
+  }, [sessao, senha]);
 
   async function pedir(caminho, metodo = 'GET', token = sessao.token) {
     setOcupado(true);
@@ -81,6 +97,10 @@ export default function Atendente() {
       <h1>Olá, {sessao.usuario.nome}</h1>
       <p className="destaque" aria-live="polite">
         {senha ? `${senha.numero} — ${estado}` : 'Guichê livre'}
+      </p>
+      <p className="fila">
+        <strong>Aguardando na fila:</strong>{' '}
+        {fila ? FILAS.map(([tipo, nome]) => `${nome} ${fila[tipo]}`).join(' · ') : '...'}
       </p>
       {BOTOES.map(([acao, texto, estados]) => (
         <button key={acao} disabled={ocupado || !estados.includes(estado)}

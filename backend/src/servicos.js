@@ -134,6 +134,19 @@ export function executarAcao(usuario, acao) {
   });
 }
 
+// FILA (tela do atendente): quantas senhas aguardam hoje em cada tipo.
+// Só números: nenhuma informação do cliente é enviada (LGPD).
+export async function resumoFila() {
+  const [linhas] = await pool.execute(
+    `SELECT tipo, COUNT(*) AS total FROM senhas
+     WHERE data = ? AND estado = 'AGUARDANDO' GROUP BY tipo`,
+    [regras.dataISO(new Date())],
+  );
+  const resumo = { SP: 0, SE: 0, SG: 0 };
+  for (const { tipo, total } of linhas) resumo[tipo] = Number(total);
+  return resumo;
+}
+
 // PAINEL: somente as 5 últimas CHAMADAS. A próxima senha nunca é enviada.
 export async function ultimasChamadas() {
   const [linhas] = await pool.execute(

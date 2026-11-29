@@ -42,3 +42,17 @@ th, td { border: 1px solid #555; padding: 6px; }
 .tv-lateral button { align-self: flex-start; margin: 0; }
 /* Telas estreitas (celular): uma área embaixo da outra */
 @media (max-width: 700px) { .tv { grid-template-columns: 1fr; } }
+
+/* Resumo da fila na tela do atendente (RF02) */
+.fila { font-size: 1.2rem; margin: 4px 0 12px; }
+
+/* Alerta visual de nova chamada no painel (RF05): 3 piscadas em 1,8s,
+   abaixo do limite de 3 piscadas por segundo das regras de acessibilidade */
+.tv-atual { position: relative; }
+.tv-atual > :not(.tv-piscar) { position: relative; z-index: 1; }
+.tv-piscar { position: absolute; inset: 0; z-index: 0; background: #f2b544;
+             opacity: 0; pointer-events: none; animation: piscar 0.6s ease-in-out 3; }
+@keyframes piscar { 50% { opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) {
+  .tv-piscar { animation: piscar 1.8s ease-in-out 1; } /* um destaque suave só */
+}
