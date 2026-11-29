@@ -53,6 +53,7 @@ O objetivo do projeto é consolidar conhecimentos práticos em desenvolvimento w
 O projeto segue estritamente a estrutura obrigatória de diretórios exigida no repositório:
 
 
+```text
 nassauTickets/
 ├── backend/          # API REST em JAVA / Spring Boot e regras de negócio
 ├── docs/             # Documentação técnica e artefatos
@@ -66,3 +67,79 @@ nassauTickets/
 ├── .gitignore        # Padrão Node.js (ignora node_modules, .env, etc.)
 ├── LICENSE           # Licença MIT
 └── README.md         # Documentação principal
+```
+
+---
+
+##  Vídeo de Apresentação
+
+[▶️ apresentacao.mp4](apresentacao.mp4) — demonstração do sistema funcionando (menos de 1 minuto): totem, atendente, painel da TV e área do gestor.
+
+---
+
+##  Como Executar
+
+A versão em execução usa a **API Node.js + Express** (`backend/src`), o **frontend React + Vite** (`frontend/src`) e o banco **MySQL** (`database/schema.sql`).
+
+### Pré-requisitos
+- **Node.js 22.12 ou superior** (o Vite 7 exige 20.19+ ou 22.12+)
+- **MySQL 8.0 ou superior**
+- **Git**
+
+### 1. Clonar o repositório
+```bash
+git clone https://github.com/sayolaas/nassauTickets.git
+cd nassauTickets
+```
+
+### 2. Criar o banco de dados
+```bash
+mysql -u root -p < database/schema.sql
+```
+Isso cria o banco `laboratorio`, as tabelas e os guichês 1, 2 e 3.
+
+### 3. Configurar o backend
+Crie o arquivo `backend/.env` (ele não vai para o Git):
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=sua_senha_do_mysql
+DB_NAME=laboratorio
+PORT=3000
+# Senha inicial dos usuários "gestor" e "atendente" (mínimo 8 caracteres)
+SENHA_INICIAL=defina_uma_senha
+# true libera emitir/chamar senhas fora do expediente (7h às 17h), útil para testes
+IGNORAR_EXPEDIENTE=false
+```
+
+### 4. Iniciar o backend (API na porta 3000)
+```bash
+cd backend
+npm install
+npm run usuarios   # apenas na primeira vez: cria os usuários gestor e atendente
+npm start
+```
+
+### 5. Iniciar o frontend (porta 5173)
+Em outro terminal:
+```bash
+cd frontend
+npm install
+npm run dev
+```
+O Vite repassa as chamadas `/api` para `http://localhost:3000`.
+
+### 6. Acessar as telas
+| Tela | Endereço | Acesso |
+| :--- | :--- | :--- |
+| Totem (retirada de senha) | http://localhost:5173/#totem | público |
+| Painel da TV | http://localhost:5173/#painel | público (clique em "Ativar som" para ouvir as chamadas) |
+| Atendente / Gestor | http://localhost:5173/#atendente | login `atendente` ou `gestor` com a `SENHA_INICIAL` |
+
+O login `gestor` também mostra a **Área do gestor**, com cadastro de atendentes e guichês e os relatórios diário/mensal.
+
+### 7. Testes das regras de negócio
+```bash
+cd backend
+npm test
+```
