@@ -8,7 +8,7 @@ O símbolo é um **bilhete de senha** com os recortes laterais e a linha picotad
 
 ## Paleta de cores
 
-As cores são as mesmas definidas em [`frontend/src/estilo.css`](../../frontend/src/estilo.css).
+As cores são as mesmas definidas em [`frontend/src/estilos/estilo.css`](../../frontend/src/estilos/estilo.css).
 
 | Cor | Hex | Papel | Onde aparece |
 | :--- | :--- | :--- | :--- |
