@@ -50,26 +50,25 @@ O objetivo do projeto é consolidar conhecimentos práticos em desenvolvimento w
 
 ##  Arquitetura e Estrutura do Repositório
 
-O projeto segue a estrutura obrigatória de diretórios exigida no repositório (com o script do banco em `database/` e o vídeo de apresentação na raiz):
+O projeto segue a estrutura obrigatória de diretórios exigida na atividade, com o vídeo de apresentação na raiz:
 
 
 ```text
 nassauTickets/
 ├── backend/          # API REST em Node.js + Express e regras de negócio
+│   ├── database/     # schema.sql do MySQL (tabelas, restrições e dados iniciais)
 │   ├── src/          # servidor, rotas, serviços da fila, regras, relatórios e segurança
 │   └── test/         # testes automatizados das regras (node --test)
-├── database/         # schema.sql do MySQL (tabelas, restrições e dados iniciais)
 ├── docs/             # Documentação técnica e artefatos
 │   ├── branding/     # Identidade visual, logos e paleta de cores
 │   ├── mer/          # Modelo Entidade-Relacionamento do MySQL
 │   ├── mockups/      # Protótipos das telas (Totem, Painel e Guichê)
 │   ├── models/       # Modelos do sistema
 │   │   └── uml/      # Diagramas UML e Máquina de Estados da Senha
-│   └── requirements/ # Requisitos (RF, RNF, Regras de Negócio, LGPD, Acessibilidade)
+│   └── requirements/ # Requisitos (RF, RNF, Regras de Negócio, LGPD, Acessibilidade) e testes
 ├── frontend/         # Aplicação React executável (Vite)
 │   └── src/telas/    # Totem, Painel, Atendente (guichê) e Gestor
 ├── apresentacao.mp4  # Vídeo de apresentação (menos de 1 minuto)
-├── Testes_mysql.md   # Registro dos testes executados
 ├── .gitignore        # Padrão Node.js (ignora node_modules, .env, etc.)
 ├── LICENSE           # Licença MIT
 └── README.md         # Documentação principal
@@ -89,7 +88,7 @@ nassauTickets/
 | [Diagrama de sequência](docs/models/uml/sequencia_chamada.md) | Da emissão no totem à chamada no painel, com o controle de concorrência |
 | [Telas do sistema](docs/mockups/README.md) | Totem, painel, guichê e área do gestor |
 | [Identidade visual](docs/branding/README.md) | Logo, paleta, contraste e tipografia |
-| [Testes](Testes_mysql.md) | Testes automatizados e roteiro de testes funcionais |
+| [Testes](docs/requirements/testes.md) | Testes automatizados e testes funcionais executados |
 
 ---
 
@@ -101,7 +100,7 @@ nassauTickets/
 
 ##  Como Executar
 
-A versão em execução usa a **API Node.js + Express** (`backend/src`), o **frontend React + Vite** (`frontend/src`) e o banco **MySQL** (`database/schema.sql`).
+A versão em execução usa a **API Node.js + Express** (`backend/src`), o **frontend React + Vite** (`frontend/src`) e o banco **MySQL** (`backend/database/schema.sql`).
 
 ### Pré-requisitos
 - **Node.js 22.12 ou superior** (o Vite 7 exige 20.19+ ou 22.12+)
@@ -116,7 +115,7 @@ cd nassauTickets
 
 ### 2. Criar o banco de dados
 ```bash
-mysql -u root -p < database/schema.sql
+mysql -u root -p < backend/database/schema.sql
 ```
 Isso cria o banco `laboratorio`, as tabelas e os guichês 1, 2 e 3.
 

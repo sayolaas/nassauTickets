@@ -1,6 +1,6 @@
 # Modelo Entidade-Relacionamento (MER) — nassauTickets
 
-Banco **MySQL 8**, criado pelo script [`database/schema.sql`](../../database/schema.sql) (banco `laboratorio`, charset `utf8mb4`).
+Banco **MySQL 8**, criado pelo script [`backend/database/schema.sql`](../../backend/database/schema.sql) (banco `laboratorio`, charset `utf8mb4`).
 
 ![MER do nassauTickets](mer.png)
 

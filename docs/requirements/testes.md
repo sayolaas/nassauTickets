@@ -14,11 +14,15 @@ Registro dos testes executados em **29/11/2026** com o sistema completo rodando 
 | Navegador | Chromium |
 | Configuração | `IGNORAR_EXPEDIENTE=true` (permite testar fora das 7h–17h) |
 
+## Verificações iniciais do ambiente
+
+Registradas pelos testadores no início do projeto: Node.js, MySQL 8.0, execução do projeto e conexão com o banco de dados. Na época também foi verificado o Java JDK, usado pelo primeiro protótipo em Spring Boot, que depois foi substituído pela API Node.js + Express.
+
 ## 1. Banco de dados
 
 | Verificação | Resultado |
 | :--- | :--- |
-| `database/schema.sql` executado no MySQL sem erros (banco `laboratorio`, 4 tabelas, guichês 1 a 3) | ✅ |
+| `backend/database/schema.sql` executado no MySQL sem erros (banco `laboratorio`, 4 tabelas, guichês 1 a 3) | ✅ |
 | `npm run usuarios` criou os usuários `gestor` e `atendente` com senha em hash | ✅ |
 | API conectou ao banco com um usuário MySQL próprio (permissões só no banco `laboratorio`) | ✅ |
 
@@ -65,7 +69,7 @@ npm test
 
 ## Como repetir os testes funcionais
 
-1. Suba o sistema conforme a seção **Como Executar** do [README](README.md).
+1. Suba o sistema conforme a seção **Como Executar** do [README](../../README.md).
 2. Abra o totem (`#totem`), o painel (`#painel`) e o guichê (`#atendente`) em janelas lado a lado.
 3. Emita senhas dos três tipos no totem e conduza os atendimentos pelo guichê, observando o painel e o resumo da fila.
 4. Entre como `gestor` e gere o relatório do dia (`AAAA-MM-DD`).
