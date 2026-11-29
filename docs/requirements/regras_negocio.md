@@ -6,8 +6,13 @@
 - **SG (Senha Geral):** Atendimento convencional.
 
 ## RN02 - Priorização no Atendimento
-O sistema alterna a chamada das filas respeitando a ordem:
-`SP -> SE -> SP -> SG` (Se a fila `SP` estiver vazia, chama-se o próximo de `SE` ou `SG`).
+O sistema intercala a fila `SP` com as demais: `SP -> (SE ou SG) -> SP -> (SE ou SG)`.
+- Depois de uma `SP`, chama-se a `SE`; a `SG` é chamada quando não há `SE` aguardando.
+- Se a fila `SP` estiver vazia, `SE` e `SG` se alternam.
+- Se só uma fila tiver gente, ela é chamada em sequência.
+- Dentro de cada tipo vale a ordem de chegada, e a alternância recomeça a cada dia.
+
+Implementação: `escolherTipo()` em `backend/src/regras.js`, coberta pelos testes de `backend/test/regras.test.js`.
 
 ## RN03 - Padronização dos Códigos das Senhas
 - **Formato:** `YYMMDD-PPSQ` (Exemplo: `261001-SP001`)
@@ -17,7 +22,8 @@ O sistema alterna a chamada das filas respeitando a ordem:
 
 ## RN04 - Horário de Funcionamento e Descarte
 - O sistema emite senhas entre **07h00 e 17h00**.
-- Senhas não atendidas até o encerramento do expediente são marcadas como `NÃO_ATENDIDA`.
+- Senhas que ainda aguardavam no encerramento do expediente são marcadas como `DESCARTADA`.
+- Senhas já chamadas ou em atendimento às 17h podem ser concluídas normalmente.
 
 ## RN05 - Descarte por Ausência (Abandono)
 - Uma senha pode ser chamada no máximo **2 vezes**.
