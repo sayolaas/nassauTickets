@@ -1,6 +1,6 @@
 // TOTEM: o cliente escolhe o tipo e recebe a senha (sem login)
 import { useState } from 'react';
-import { api } from '../api.js';
+import { api } from '../servicos/api.js';
 
 const OPCOES = [['SP', 'Prioritária'], ['SG', 'Geral'], ['SE', 'Retirada de exames']];
 

@@ -1,30 +1,12 @@
 // GESTOR: cadastros e relatórios
 import { useState } from 'react';
-import { api } from '../api.js';
+import { api } from '../servicos/api.js';
+import Tabela from '../componentes/Tabela.jsx';
 
 const TITULOS = {
   geral: 'Quantitativo geral', porTipo: 'Por prioridade', detalhado: 'Senhas detalhadas',
   tempoMedio: 'Tempo médio (TM)', desempenho: 'Desempenho', auditoria: 'Auditoria',
 };
-
-// Tabela genérica: as colunas vêm dos próprios dados
-function Tabela({ titulo, linhas }) {
-  if (!linhas.length) return <p>{titulo}: sem dados.</p>;
-  const colunas = Object.keys(linhas[0]);
-  return (
-    <div className="rolagem">
-      <table>
-        <caption>{titulo}</caption>
-        <thead><tr>{colunas.map((c) => <th key={c}>{c}</th>)}</tr></thead>
-        <tbody>
-          {linhas.map((linha, i) => (
-            <tr key={i}>{colunas.map((c) => <td key={c}>{linha[c]}</td>)}</tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
 
 export default function Gestor({ token }) {
   const [relatorio, setRelatorio] = useState(null);

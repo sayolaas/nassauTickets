@@ -1,41 +1,9 @@
 // ATENDENTE: login, chamada e atendimento. O gestor vê também a área de gestão.
 import { useEffect, useState } from 'react';
-import { api } from '../api.js';
+import { api } from '../servicos/api.js';
+import Login from '../componentes/Login.jsx';
+import ResumoFila from '../componentes/ResumoFila.jsx';
 import Gestor from './Gestor.jsx';
-
-function Login({ aoEntrar }) {
-  const [guiches, setGuiches] = useState([]);
-  const [erro, setErro] = useState('');
-
-  useEffect(() => {
-    api('/guiches').then(setGuiches).catch((e) => setErro(e.message));
-  }, []);
-
-  async function entrar(evento) {
-    evento.preventDefault(); // não recarrega a página
-    const corpo = Object.fromEntries(new FormData(evento.target));
-    try {
-      aoEntrar(await api('/login', { metodo: 'POST', corpo }));
-    } catch (e) {
-      setErro(e.message);
-    }
-  }
-
-  return (
-    <form onSubmit={entrar}>
-      <h1>Entrar</h1>
-      <label>Login <input name="login" required /></label>
-      <label>Senha <input name="senha" type="password" required /></label>
-      <label>Guichê
-        <select name="guicheId" required>
-          {guiches.map((g) => <option key={g.id} value={g.id}>{g.numero}</option>)}
-        </select>
-      </label>
-      <button>Entrar</button>
-      <p role="alert">{erro}</p>
-    </form>
-  );
-}
 
 // Quais botões ficam liberados em cada estado ('LIVRE' = sem senha)
 const BOTOES = [
@@ -45,9 +13,6 @@ const BOTOES = [
   ['nao-compareceu', 'Não compareceu', ['CHAMADA_NOVAMENTE']],
   ['finalizar', 'Finalizar atendimento', ['EM_ATENDIMENTO']],
 ];
-
-// Ordem e nomes exibidos no resumo da fila
-const FILAS = [['SP', 'Prioritária'], ['SE', 'Exames'], ['SG', 'Geral']];
 
 export default function Atendente() {
   const [sessao, setSessao] = useState(null);
@@ -98,10 +63,7 @@ export default function Atendente() {
       <p className="destaque" aria-live="polite">
         {senha ? `${senha.numero} — ${estado}` : 'Guichê livre'}
       </p>
-      <p className="fila">
-        <strong>Aguardando na fila:</strong>{' '}
-        {fila ? FILAS.map(([tipo, nome]) => `${nome} ${fila[tipo]}`).join(' · ') : '...'}
-      </p>
+      <ResumoFila fila={fila} />
       {BOTOES.map(([acao, texto, estados]) => (
         <button key={acao} disabled={ocupado || !estados.includes(estado)}
           onClick={() => pedir(`/atendimento/${acao}`, 'POST')}>
