@@ -35,12 +35,12 @@ O objetivo do projeto é consolidar conhecimentos práticos em desenvolvimento w
 - **JavaScript (ES6+)** / **JSX**
 - **HTML5 & CSS3** 
 - **Vite**
-- **Comunicação: API Fetch / Axios (Consumo de APIs REST JSON)**
+- **Comunicação: API Fetch (consumo da API REST em JSON)**
 
 ### Backend & Banco de Dados
-- **Node.js 22 LTS com Express** 
-- **MySQL 8.0**
-- **Java com Spring Boot**
+- **Node.js 22 LTS com Express 5**
+- **MySQL 8.0** (driver `mysql2`)
+- **node:test** (testes automatizados das regras de negócio)
 
 ### Ferramentas & Versionamento
 - **Git & GitHub** 
@@ -50,12 +50,15 @@ O objetivo do projeto é consolidar conhecimentos práticos em desenvolvimento w
 
 ##  Arquitetura e Estrutura do Repositório
 
-O projeto segue estritamente a estrutura obrigatória de diretórios exigida no repositório:
+O projeto segue a estrutura obrigatória de diretórios exigida no repositório (com o script do banco em `database/` e o vídeo de apresentação na raiz):
 
 
 ```text
 nassauTickets/
-├── backend/          # API REST em JAVA / Spring Boot e regras de negócio
+├── backend/          # API REST em Node.js + Express e regras de negócio
+│   ├── src/          # servidor, rotas, serviços da fila, regras, relatórios e segurança
+│   └── test/         # testes automatizados das regras (node --test)
+├── database/         # schema.sql do MySQL (tabelas, restrições e dados iniciais)
 ├── docs/             # Documentação técnica e artefatos
 │   ├── branding/     # Identidade visual, logos e paleta de cores
 │   ├── mer/          # Modelo Entidade-Relacionamento do MySQL
@@ -64,10 +67,29 @@ nassauTickets/
 │   │   └── uml/      # Diagramas UML e Máquina de Estados da Senha
 │   └── requirements/ # Requisitos (RF, RNF, Regras de Negócio, LGPD, Acessibilidade)
 ├── frontend/         # Aplicação React executável (Vite)
+│   └── src/telas/    # Totem, Painel, Atendente (guichê) e Gestor
+├── apresentacao.mp4  # Vídeo de apresentação (menos de 1 minuto)
+├── Testes_mysql.md   # Registro dos testes executados
 ├── .gitignore        # Padrão Node.js (ignora node_modules, .env, etc.)
 ├── LICENSE           # Licença MIT
 └── README.md         # Documentação principal
 ```
+
+---
+
+##  Documentação
+
+| Documento | Conteúdo |
+| :--- | :--- |
+| [Requisitos](docs/requirements/requisitos.md) | Requisitos funcionais (RF) e não funcionais (RNF) |
+| [Regras de negócio](docs/requirements/regras_negocio.md) | Tipos de senha, prioridade, numeração, expediente e abandono |
+| [MER e dicionário de dados](docs/mer/mer.md) | Tabelas, chaves, relacionamentos e restrições do MySQL |
+| [Máquina de estados da senha](docs/models/uml/maquina_estados.md) | Estados e transições permitidas |
+| [Casos de uso](docs/models/uml/casos_de_uso.md) | Cliente, atendente, gestor e rotinas do sistema |
+| [Diagrama de sequência](docs/models/uml/sequencia_chamada.md) | Da emissão no totem à chamada no painel, com o controle de concorrência |
+| [Telas do sistema](docs/mockups/README.md) | Totem, painel, guichê e área do gestor |
+| [Identidade visual](docs/branding/README.md) | Logo, paleta, contraste e tipografia |
+| [Testes](Testes_mysql.md) | Testes automatizados e roteiro de testes funcionais |
 
 ---
 
@@ -136,7 +158,7 @@ O Vite repassa as chamadas `/api` para `http://localhost:3000`.
 | Painel da TV | http://localhost:5173/#painel | público (clique em "Ativar som" para ouvir as chamadas) |
 | Atendente / Gestor | http://localhost:5173/#atendente | login `atendente` ou `gestor` com a `SENHA_INICIAL` |
 
-O login `gestor` também mostra a **Área do gestor**, com cadastro de atendentes e guichês e os relatórios diário/mensal.
+Na tela do guichê aparece o resumo da fila por tipo. O login `gestor` também mostra a **Área do gestor**, com cadastro de atendentes e guichês e os relatórios diário/mensal.
 
 ### 7. Testes das regras de negócio
 ```bash
