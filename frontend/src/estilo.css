@@ -5,7 +5,9 @@ main { max-width: 900px; margin: auto; padding: 16px; }
 button { font-size: 1.1rem; padding: 12px 20px; margin: 6px; background: #0b6369;
          color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
 button:disabled { background: #666; cursor: not-allowed; }
-:focus-visible { outline: 4px solid #e68a00; }
+/* Contorno de foco com contraste mínimo de 3:1 contra o fundo (WCAG 1.4.11) */
+:focus-visible { outline: 4px solid #a34d00; outline-offset: 2px; }
+.tv :focus-visible { outline-color: #f2b544; }
 .grande { display: block; width: 100%; font-size: 2rem; padding: 28px; margin: 12px 0; }
 .destaque { font-size: 2rem; font-weight: bold; }
 .alerta { background: #fff1b8; padding: 12px; }
