@@ -1,0 +1,11 @@
+{
+  "name": "lab-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env src/servidor.js",
+    "usuarios": "node --env-file=.env src/criarUsuarios.js",
+    "test": "node --test"
+  },
+  "dependencies": { "express": "^5.1.0", "mysql2": "^3.14.0" }
+}

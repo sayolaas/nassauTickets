@@ -1,0 +1,42 @@
+/* Cores com alto contraste e botões grandes (acessibilidade) */
+body { font-family: "DejaVu Sans", Verdana, sans-serif; background: #f3efe9; color: #0b1930; margin: 0; }
+h1, h2, h3 { color: #0b6369; }
+main { max-width: 900px; margin: auto; padding: 16px; }
+button { font-size: 1.1rem; padding: 12px 20px; margin: 6px; background: #0b6369;
+         color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+button:disabled { background: #666; cursor: not-allowed; }
+:focus-visible { outline: 4px solid #e68a00; }
+.grande { display: block; width: 100%; font-size: 2rem; padding: 28px; margin: 12px 0; }
+.destaque { font-size: 2rem; font-weight: bold; }
+.alerta { background: #fff1b8; padding: 12px; }
+label { display: block; margin: 8px 0; }
+input, select { font-size: 1rem; padding: 8px; }
+.rolagem { overflow-x: auto; }
+table { border-collapse: collapse; margin: 16px 0; }
+th, td { border: 1px solid #555; padding: 6px; }
+
+/* ===== PAINEL DA TV ===== */
+.tv { position: fixed; inset: 0; display: grid; grid-template-columns: 60% 40%;
+      background: #0b1930; color: #fff; overflow: auto; }
+.tv section, .tv aside { display: flex; flex-direction: column; padding: 6vh 4vw; }
+.tv-atual { background: #0b6369; }
+.tv-lateral { background: #0b1930; }
+.tv h1, .tv h2 { color: #fff; text-transform: uppercase; margin: 0;
+                 font-size: clamp(1.2rem, 2.4vw, 3rem); }
+.tv-codigo { font-size: clamp(3rem, 11vw, 15rem); font-weight: bold; line-height: 1.1;
+             margin: 8vh 0 0; }
+.tv-guiche { color: #f2b544; font-weight: bold; text-transform: uppercase;
+             font-size: clamp(1.8rem, 4.6vw, 6rem); margin: 2vh 0; }
+.tv-completo { font-size: clamp(1rem, 1.8vw, 2rem); }
+.tv-rodape { margin-top: auto; font-size: clamp(1rem, 2vw, 2.4rem); }
+.tv-lateral h3 { color: #fff; font-weight: normal; border-top: 1px solid #52617a;
+                 padding-top: 3vh; font-size: clamp(1rem, 1.9vw, 2.2rem); }
+.tv-lateral ol { list-style: none; margin: 0; padding: 0; }
+.tv-lateral li { font-weight: bold; margin-bottom: 3vh; font-size: clamp(1.1rem, 2.2vw, 2.7rem); }
+.tv-lateral li small { display: block; color: #f2b544; font-size: 0.65em; }
+.tv-lateral > p { font-size: clamp(1rem, 1.6vw, 2rem); line-height: 1.5; }
+.tv-lateral > p:not(.alerta) { margin-top: auto; }
+.tv-lateral .alerta { color: #111; }
+.tv-lateral button { align-self: flex-start; margin: 0; }
+/* Telas estreitas (celular): uma área embaixo da outra */
+@media (max-width: 700px) { .tv { grid-template-columns: 1fr; } }
