@@ -21,6 +21,8 @@ stateDiagram-v2
 
 ## Estados
 
+São os 7 estados pedidos na especificação (`EMITIDA` a `NAO_COMPARECEU`) mais `DESCARTADA`, que representa a regra "caso sobrem senhas, estas deverão ser descartadas" no fim do expediente.
+
 | Estado | Significado | Botão / evento que leva a ele |
 | :--- | :--- | :--- |
 | `EMITIDA` | Senha gerada no totem | Toque em Prioritária, Geral ou Retirada de exames |
