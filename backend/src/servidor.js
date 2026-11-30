@@ -41,6 +41,11 @@ app.get('/api/atendimento', exigirLogin, async (req, res) => {
   res.json({ senha: await fila.senhaAtual(req.usuario.id) });
 });
 
+// Resumo da fila para o atendente (RF02)
+app.get('/api/fila', exigirLogin, async (req, res) => {
+  res.json(await fila.resumoFila());
+});
+
 app.post('/api/atendimento/proxima', exigirLogin, async (req, res) => {
   res.json({ senha: await fila.chamarProxima(req.usuario) });
 });

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import Totem from './telas/Totem.jsx';
 import Painel from './telas/Painel.jsx';
 import Atendente from './telas/Atendente.jsx';
-import './estilo.css';
+import './estilos/estilo.css';
 
 // Navegação simples pelo final do endereço: #totem, #painel ou #atendente
 const TELAS = { '#totem': Totem, '#painel': Painel, '#atendente': Atendente };
